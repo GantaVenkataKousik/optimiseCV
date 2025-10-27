@@ -24,14 +24,14 @@ const Hero = () => {
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="text-base font-semibold group px-8 py-6 h-auto shadow-lg hover:shadow-xl transition-all">
+            <Button size="lg" className="text-base font-semibold group px-8 h-12 shadow-lg hover:shadow-xl transition-all">
               Build My CV for Free
               <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
             </Button>
             <Button 
               size="lg" 
               variant="outline" 
-              className="text-base font-semibold px-8 py-6 h-auto bg-white/60 backdrop-blur-sm hover:bg-white/80 border-2"
+              className="text-base font-semibold px-8 h-12 bg-white/60 backdrop-blur-sm hover:bg-white/80 border-2"
             >
               Explore Templates
             </Button>

@@ -1,142 +1,115 @@
 import { Facebook, Twitter, Linkedin, Instagram } from "lucide-react";
+import logo from "@/assets/optimise-cv-logo.png";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
-  const footerLinks = {
-    product: [
-      {
-        label: "CV Builder", href: "#" },
-      { label: "Templates", href: "#templates" },
-      { label: "Cover Letters", href: "#" },
-      { label: "Pricing", href: "#pricing" },
-    ],
-    company: [
-      { label: "About Us", href: "#" },
-      { label: "Careers", href: "#" },
-      { label: "Blog", href: "#" },
-      { label: "Press Kit", href: "#" },
-    ],
-    resources: [
-      { label: "Help Center", href: "#" },
-      { label: "Resume Tips", href: "#" },
-      { label: "Career Guides", href: "#" },
-      { label: "Examples", href: "#" },
-    ],
-    legal: [
-      { label: "Privacy Policy", href: "#" },
-      { label: "Terms of Service", href: "#" },
-      { label: "Cookie Policy", href: "#" },
-      { label: "GDPR", href: "#" },
-    ],
-  };
-
   return (
-    <footer className="bg-foreground text-background py-12 lg:py-16">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-8 mb-12">
-          {/* Brand Column */}
-          <div className="col-span-2 md:col-span-1">
-            <a href="#" className="flex items-center mb-4">
-              <img src="/src/assets/optimise-cv-logo.png" alt="OptimiseCV" className="h-8" />
+    <footer className="bg-gradient-to-br from-foreground to-foreground/95 text-background py-16 lg:py-20 relative overflow-hidden">
+      {/* Decorative gradient orbs */}
+      <div className="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl opacity-30" />
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-accent/10 rounded-full blur-3xl opacity-30" />
+      
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid md:grid-cols-3 gap-12 mb-12">
+          {/* Brand Column - Larger Logo */}
+          <div className="md:col-span-1 space-y-6">
+            <a href="#" className="flex items-center">
+              <img src={logo} alt="OptimiseCV" className="h-16 lg:h-20" />
             </a>
-            <p className="text-sm text-background/70 mb-6">
-              Build professional CVs that get you hired faster.
+            <p className="text-background/80 leading-relaxed max-w-sm">
+              Build professional, ATS-optimized CVs in minutes with AI-powered suggestions. 
+              Join thousands landing their dream jobs.
             </p>
-            <div className="flex gap-4">
-              <a href="#" className="hover:text-primary transition-colors" aria-label="Facebook">
+            
+            {/* Social Media */}
+            <div className="flex gap-4 pt-2">
+              <a 
+                href="#" 
+                className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 flex items-center justify-center transition-all hover:scale-110" 
+                aria-label="Facebook"
+              >
                 <Facebook size={20} />
               </a>
-              <a href="#" className="hover:text-primary transition-colors" aria-label="Twitter">
+              <a 
+                href="#" 
+                className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 flex items-center justify-center transition-all hover:scale-110" 
+                aria-label="Twitter"
+              >
                 <Twitter size={20} />
               </a>
-              <a href="#" className="hover:text-primary transition-colors" aria-label="LinkedIn">
+              <a 
+                href="#" 
+                className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 flex items-center justify-center transition-all hover:scale-110" 
+                aria-label="LinkedIn"
+              >
                 <Linkedin size={20} />
               </a>
-              <a href="#" className="hover:text-primary transition-colors" aria-label="Instagram">
+              <a 
+                href="#" 
+                className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 flex items-center justify-center transition-all hover:scale-110" 
+                aria-label="Instagram"
+              >
                 <Instagram size={20} />
               </a>
             </div>
           </div>
 
-          {/* Product Links */}
+          {/* Quick Links */}
           <div>
-            <h3 className="font-heading font-semibold mb-4">Product</h3>
-            <ul className="space-y-2">
-              {footerLinks.product.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-background/70 hover:text-background transition-colors"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
+            <h3 className="font-heading font-semibold text-lg mb-4">Quick Links</h3>
+            <ul className="space-y-3">
+              <li>
+                <a href="#templates" className="text-background/70 hover:text-background transition-colors">
+                  Templates
+                </a>
+              </li>
+              <li>
+                <a href="#how-it-works" className="text-background/70 hover:text-background transition-colors">
+                  How It Works
+                </a>
+              </li>
+              <li>
+                <a href="#pricing" className="text-background/70 hover:text-background transition-colors">
+                  Pricing
+                </a>
+              </li>
+              <li>
+                <a href="#faq" className="text-background/70 hover:text-background transition-colors">
+                  FAQ
+                </a>
+              </li>
             </ul>
           </div>
 
-          {/* Company Links */}
+          {/* Legal */}
           <div>
-            <h3 className="font-heading font-semibold mb-4">Company</h3>
-            <ul className="space-y-2">
-              {footerLinks.company.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-background/70 hover:text-background transition-colors"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Resources Links */}
-          <div>
-            <h3 className="font-heading font-semibold mb-4">Resources</h3>
-            <ul className="space-y-2">
-              {footerLinks.resources.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-background/70 hover:text-background transition-colors"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Legal Links */}
-          <div>
-            <h3 className="font-heading font-semibold mb-4">Legal</h3>
-            <ul className="space-y-2">
-              {footerLinks.legal.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-background/70 hover:text-background transition-colors"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
+            <h3 className="font-heading font-semibold text-lg mb-4">Legal</h3>
+            <ul className="space-y-3">
+              <li>
+                <a href="#" className="text-background/70 hover:text-background transition-colors">
+                  Privacy Policy
+                </a>
+              </li>
+              <li>
+                <a href="#" className="text-background/70 hover:text-background transition-colors">
+                  Terms of Service
+                </a>
+              </li>
+              <li>
+                <a href="#" className="text-background/70 hover:text-background transition-colors">
+                  Cookie Policy
+                </a>
+              </li>
             </ul>
           </div>
         </div>
 
         {/* Bottom Bar */}
         <div className="border-t border-background/20 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-sm text-background/70">
-              © {currentYear} OptimiseCV. All rights reserved.
-            </p>
-            <p className="text-sm text-background/70">
-              Made with ❤️ for job seekers worldwide
-            </p>
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-background/70">
+            <p>© {currentYear} OptimiseCV. All rights reserved.</p>
+            <p>Made with ❤️ for job seekers worldwide</p>
           </div>
         </div>
       </div>

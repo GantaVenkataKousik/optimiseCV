@@ -1,70 +1,77 @@
 import { FileText, Sparkles, Download } from "lucide-react";
-import howItWorksVisual from "@/assets/how-it-works-visual.png";
 
 const steps = [
   {
-    number: "01",
+    number: "{1}",
     icon: FileText,
     title: "Choose Your Template",
     description: "Select from 30+ professionally designed, ATS-optimized templates tailored to your industry and career level.",
+    color: "from-blue-100/80 to-blue-200/60",
+    tabColor: "bg-blue-300"
   },
   {
-    number: "02",
+    number: "{2}",
     icon: Sparkles,
     title: "Build with AI Assistance",
-    description: "Import your existing resume or start fresh. Our AI suggests impactful content, quantifies achievements, and optimizes keywords.",
+    description: "Import your existing CV or start fresh. Our AI suggests impactful content, quantifies achievements, and optimizes keywords.",
+    color: "from-pink-100/80 to-pink-200/60",
+    tabColor: "bg-pink-300"
   },
   {
-    number: "03",
+    number: "{3}",
     icon: Download,
     title: "Export & Apply",
-    description: "Download your polished resume in PDF or DOCX format—perfectly formatted and ready to help you land interviews.",
+    description: "Download your polished CV in PDF or DOCX format—perfectly formatted and ready to help you land interviews.",
+    color: "from-green-100/80 to-green-200/60",
+    tabColor: "bg-green-300"
   },
 ];
 
 const HowItWorks = () => {
   return (
-    <section id="how-it-works" className="py-16 lg:py-24 bg-gradient-to-b from-background to-surface">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="how-it-works" className="py-20 lg:py-32 bg-gradient-to-br from-surface via-background to-accent/10 relative overflow-hidden">
+      {/* Decorative elements */}
+      <div className="absolute top-10 left-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl opacity-40" />
+      <div className="absolute bottom-10 right-10 w-72 h-72 bg-accent/10 rounded-full blur-3xl opacity-40" />
+      
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
+        <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="font-heading mb-4">
-            Build Your Resume in 3 Simple Steps
+            Build Your CV in 3 Simple Steps
           </h2>
           <p className="text-lg text-muted-foreground">
             From zero to interview-ready in under 15 minutes
           </p>
         </div>
 
-        {/* Visual Illustration */}
-        <div className="mb-16 max-w-5xl mx-auto">
-          <img 
-            src={howItWorksVisual} 
-            alt="How OptimiseCV works - three simple steps" 
-            className="w-full h-auto rounded-xl shadow-lg"
-          />
-        </div>
-
-        {/* Steps Grid */}
-        <div className="grid md:grid-cols-3 gap-8 lg:gap-12 max-w-6xl mx-auto">
+        {/* Steps Grid with Card Layout */}
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {steps.map((step, index) => (
-            <div key={step.number} className="relative bg-card rounded-xl p-8 shadow-sm hover:shadow-md transition-shadow">
-              {/* Step Number Badge */}
-              <div className="absolute -top-4 left-8 w-12 h-12 bg-primary text-primary-foreground rounded-full flex items-center justify-center font-heading font-bold text-lg shadow-lg">
-                {step.number}
-              </div>
+            <div key={step.number} className="relative group hover:-translate-y-2 transition-all duration-300">
+              {/* 3D Folder Tab */}
+              <div className={`absolute -top-4 left-8 w-24 h-8 ${step.tabColor} rounded-t-xl shadow-sm z-20`} />
+              
+              {/* Main Card */}
+              <div className={`bg-gradient-to-br ${step.color} backdrop-blur-sm rounded-2xl p-8 shadow-lg border border-white/50 hover:shadow-2xl transition-all h-full`}>
+                {/* Step Number */}
+                <div className="text-accent text-6xl font-heading font-bold mb-4 opacity-50">
+                  {step.number}
+                </div>
 
-              <div className="space-y-4 pt-4">
                 {/* Icon */}
-                <div className="w-16 h-16 bg-accent/10 rounded-lg flex items-center justify-center">
-                  <step.icon className="w-8 h-8 text-accent" strokeWidth={1.5} />
+                <div className="w-14 h-14 bg-white/60 backdrop-blur-sm rounded-xl flex items-center justify-center mb-6 shadow-sm">
+                  <step.icon className="w-7 h-7 text-primary" strokeWidth={2} />
                 </div>
 
                 {/* Content */}
-                <div className="space-y-2">
-                  <h3 className="font-heading text-xl font-semibold">{step.title}</h3>
-                  <p className="text-muted-foreground leading-relaxed">{step.description}</p>
+                <div className="space-y-3">
+                  <h3 className="font-heading text-xl font-bold text-foreground">{step.title}</h3>
+                  <p className="text-muted-foreground leading-relaxed text-sm">{step.description}</p>
                 </div>
+
+                {/* Decorative element */}
+                <div className="absolute -bottom-2 -right-2 w-20 h-20 bg-white/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
             </div>
           ))}
