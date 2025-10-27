@@ -86,39 +86,14 @@ const Hero = () => {
             <div className="absolute -top-6 -right-6 w-72 h-72 bg-accent/20 rounded-full blur-3xl opacity-50" />
             <div className="absolute -bottom-6 -left-6 w-72 h-72 bg-primary/20 rounded-full blur-3xl opacity-50" />
             
-            {/* Main product image with floating animation */}
-            <div className="relative animate-float">
+            {/* Main product image - tilted and static */}
+            <div className="relative transform rotate-2">
               <div className="relative bg-gradient-to-br from-accent/10 to-primary/10 backdrop-blur-sm rounded-3xl p-6 shadow-2xl border border-white/50">
                 <img
                   src={heroProduct}
                   alt="OptimiseCV product interface showing professional CV templates"
-                  className="w-full h-auto rounded-xl shadow-xl transform hover:scale-105 transition-transform duration-500"
+                  className="w-full h-auto rounded-xl shadow-xl"
                 />
-                
-                {/* Floating stats badges */}
-                <div className="absolute -top-4 -left-4 bg-background/95 backdrop-blur-sm rounded-2xl p-4 shadow-xl border border-accent/20 animate-pulse">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-accent/20 rounded-full flex items-center justify-center">
-                      <Zap className="w-5 h-5 text-accent" />
-                    </div>
-                    <div>
-                      <p className="text-xs text-muted-foreground">ATS Pass Rate</p>
-                      <p className="text-lg font-bold text-accent">98%</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="absolute -bottom-4 -right-4 bg-background/95 backdrop-blur-sm rounded-2xl p-4 shadow-xl border border-primary/20 animate-pulse" style={{ animationDelay: '0.5s' }}>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center">
-                      <Sparkles className="w-5 h-5 text-primary" />
-                    </div>
-                    <div>
-                      <p className="text-xs text-muted-foreground">Active Users</p>
-                      <p className="text-lg font-bold text-primary">14.7K+</p>
-                    </div>
-                  </div>
-                </div>
               </div>
             </div>
           </div>

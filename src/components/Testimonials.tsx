@@ -27,8 +27,12 @@ const testimonials = [
 
 const Testimonials = () => {
   return (
-    <section className="py-16 lg:py-24 bg-gradient-to-b from-surface to-background">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-16 lg:py-24 bg-gradient-to-b from-surface to-background relative overflow-hidden">
+      {/* Decorative gradient blobs */}
+      <div className="absolute top-20 right-10 w-96 h-96 bg-accent/10 rounded-full blur-3xl opacity-60" />
+      <div className="absolute bottom-20 left-10 w-96 h-96 bg-primary/10 rounded-full blur-3xl opacity-60" />
+      
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
           <h2 className="font-heading mb-4">
@@ -39,42 +43,34 @@ const Testimonials = () => {
           </p>
         </div>
 
-        {/* Success Stories Visual */}
-        <div className="mb-16 max-w-4xl mx-auto">
-          <div className="relative rounded-xl overflow-hidden shadow-lg">
-            <img 
-              src={testimonialsVisual} 
-              alt="Happy OptimiseCV users" 
-              className="w-full h-auto"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
-          </div>
-        </div>
-
         {/* Stats Bar */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16 max-w-5xl mx-auto">
-          <div className="text-center p-6 bg-card rounded-lg shadow-sm">
+          <div className="text-center p-6 bg-gradient-to-br from-blue-50/80 to-blue-100/60 rounded-2xl shadow-lg border border-white/50 backdrop-blur-sm">
             <div className="text-3xl font-heading font-bold text-primary mb-1">14,765+</div>
             <div className="text-sm text-muted-foreground">Happy Users</div>
           </div>
-          <div className="text-center p-6 bg-card rounded-lg shadow-sm">
-            <div className="text-3xl font-heading font-bold text-primary mb-1">38%</div>
+          <div className="text-center p-6 bg-gradient-to-br from-green-50/80 to-green-100/60 rounded-2xl shadow-lg border border-white/50 backdrop-blur-sm">
+            <div className="text-3xl font-heading font-bold text-accent mb-1">38%</div>
             <div className="text-sm text-muted-foreground">More Interviews</div>
           </div>
-          <div className="text-center p-6 bg-card rounded-lg shadow-sm">
+          <div className="text-center p-6 bg-gradient-to-br from-purple-50/80 to-purple-100/60 rounded-2xl shadow-lg border border-white/50 backdrop-blur-sm">
             <div className="text-3xl font-heading font-bold text-primary mb-1">4.9/5</div>
             <div className="text-sm text-muted-foreground">Average Rating</div>
           </div>
-          <div className="text-center p-6 bg-card rounded-lg shadow-sm">
-            <div className="text-3xl font-heading font-bold text-primary mb-1">15min</div>
+          <div className="text-center p-6 bg-gradient-to-br from-orange-50/80 to-orange-100/60 rounded-2xl shadow-lg border border-white/50 backdrop-blur-sm">
+            <div className="text-3xl font-heading font-bold text-accent mb-1">15min</div>
             <div className="text-sm text-muted-foreground">Avg. Build Time</div>
           </div>
         </div>
 
-        {/* Testimonials Grid */}
+        {/* Testimonials Grid - Better Layout */}
         <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {testimonials.map((testimonial) => (
-            <div key={testimonial.name} className="bg-card rounded-xl p-8 shadow-sm hover:shadow-lg transition-all relative">
+          {testimonials.map((testimonial, index) => (
+            <div 
+              key={testimonial.name} 
+              className="bg-white/70 backdrop-blur-sm rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all relative border border-white/50 hover:-translate-y-2 duration-300"
+              style={{ animationDelay: `${index * 0.1}s` }}
+            >
               {/* Quote Icon */}
               <Quote className="absolute top-6 right-6 h-8 w-8 text-accent/20" />
               
@@ -92,7 +88,7 @@ const Testimonials = () => {
 
               {/* Author */}
               <div className="flex items-center gap-4 pt-4 border-t border-border">
-                <div className="w-12 h-12 bg-gradient-to-br from-primary to-accent rounded-full flex items-center justify-center font-heading font-bold text-white shadow-sm">
+                <div className="w-12 h-12 bg-gradient-to-br from-primary to-accent rounded-full flex items-center justify-center font-heading font-bold text-white shadow-md">
                   {testimonial.avatar}
                 </div>
                 <div>

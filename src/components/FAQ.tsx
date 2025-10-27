@@ -56,15 +56,12 @@ const FAQ = () => {
           </p>
         </div>
 
-        {/* FAQ Grid Layout */}
-        <div className="grid lg:grid-cols-2 gap-6 max-w-7xl mx-auto mb-12">
+        {/* FAQ Grid Layout - No Card Backgrounds */}
+        <div className="grid lg:grid-cols-2 gap-8 max-w-7xl mx-auto mb-12">
           {faqs.map((faq, index) => (
-            <div
-              key={index}
-              className="bg-white/60 backdrop-blur-sm rounded-2xl p-8 shadow-sm hover:shadow-lg transition-all border border-white/50"
-            >
+            <div key={index}>
               <Accordion type="single" collapsible>
-                <AccordionItem value={`item-${index}`} className="border-none">
+                <AccordionItem value={`item-${index}`} className="border-b border-border/30 pb-6">
                   <AccordionTrigger className="text-left font-heading font-semibold text-lg hover:no-underline hover:text-primary transition-colors">
                     {faq.question}
                   </AccordionTrigger>

@@ -48,9 +48,10 @@ const features = [
 const Features = () => {
   return (
     <section className="py-20 lg:py-32 bg-gradient-to-br from-background via-surface to-primary/10 relative overflow-hidden">
-      {/* Decorative elements */}
-      <div className="absolute top-0 right-20 w-96 h-96 bg-accent/10 rounded-full blur-3xl opacity-40" />
-      <div className="absolute bottom-20 left-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl opacity-40" />
+      {/* Enhanced Decorative elements */}
+      <div className="absolute top-0 right-20 w-96 h-96 bg-accent/10 rounded-full blur-3xl opacity-40 animate-pulse" />
+      <div className="absolute bottom-20 left-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl opacity-40 animate-pulse" style={{ animationDelay: '1s' }} />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-accent/5 rounded-full blur-3xl" />
       
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
