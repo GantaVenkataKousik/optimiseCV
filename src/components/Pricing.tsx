@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Check } from "lucide-react";
+import { Check, Zap } from "lucide-react";
 
 const plans = [
   {
@@ -10,12 +10,13 @@ const plans = [
     description: "Perfect for getting started",
     features: [
       "1 CV",
-      "Basic templates",
+      "3 basic templates",
       "PDF export",
       "Email support",
     ],
     cta: "Start Free",
     variant: "outline" as const,
+    gradient: "from-gray-100/80 to-gray-200/60"
   },
   {
     name: "Pro",
@@ -32,6 +33,7 @@ const plans = [
     cta: "Start Pro Trial",
     variant: "default" as const,
     popular: true,
+    gradient: "from-primary/20 to-accent/20"
   },
   {
     name: "Lifetime",
@@ -47,6 +49,7 @@ const plans = [
     ],
     cta: "Get Lifetime Access",
     variant: "outline" as const,
+    gradient: "from-amber-100/80 to-amber-200/60"
   },
 ];
 
@@ -54,35 +57,43 @@ const Pricing = () => {
   const [isYearly, setIsYearly] = useState(true);
 
   return (
-    <section id="pricing" className="py-16 lg:py-24">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="pricing" className="py-20 lg:py-32 bg-gradient-to-br from-surface via-background to-primary/5 relative overflow-hidden">
+      {/* Decorative elements */}
+      <div className="absolute top-0 left-0 w-96 h-96 bg-accent/10 rounded-full blur-3xl opacity-50" />
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl opacity-50" />
+      
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <h2 className="font-heading mb-4">
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-2xl mb-6">
+            <Zap className="w-8 h-8 text-primary" />
+          </div>
+          <h2 className="font-heading mb-6">
             Simple, Transparent Pricing
           </h2>
-          <p className="text-lg text-muted-foreground mb-8">
-            Choose the OptimiseCV plan that works best for your job search journey
+          <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
+            Choose the OptimiseCV plan that works best for your job search journey. 
+            Start free, upgrade when you're ready. 30-day money-back guarantee.
           </p>
 
-          {/* Billing Toggle */}
-          <div className="inline-flex items-center gap-4 bg-surface rounded-full p-1">
+          {/* Billing Toggle with Glassmorphism */}
+          <div className="inline-flex items-center gap-2 bg-white/60 backdrop-blur-sm rounded-full p-1.5 shadow-sm border border-white/50">
             <button
               onClick={() => setIsYearly(false)}
-              className={`px-6 py-2 rounded-full font-medium transition-colors ${
-                !isYearly ? "bg-primary text-primary-foreground" : "text-muted-foreground"
+              className={`px-6 py-3 rounded-full font-semibold transition-all ${
+                !isYearly ? "bg-primary text-primary-foreground shadow-md" : "text-muted-foreground hover:text-foreground"
               }`}
             >
               Monthly
             </button>
             <button
               onClick={() => setIsYearly(true)}
-              className={`px-6 py-2 rounded-full font-medium transition-colors ${
-                isYearly ? "bg-primary text-primary-foreground" : "text-muted-foreground"
+              className={`px-6 py-3 rounded-full font-semibold transition-all ${
+                isYearly ? "bg-primary text-primary-foreground shadow-md" : "text-muted-foreground hover:text-foreground"
               }`}
             >
               Yearly
-              <span className="ml-2 text-xs bg-accent text-accent-foreground px-2 py-1 rounded-full">
+              <span className="ml-2 text-xs bg-accent text-accent-foreground px-2.5 py-1 rounded-full font-bold">
                 Save 33%
               </span>
             </button>
@@ -90,53 +101,68 @@ const Pricing = () => {
         </div>
 
         {/* Pricing Cards */}
-        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto">
           {plans.map((plan) => (
             <div
               key={plan.name}
-              className={`relative bg-card rounded-lg p-8 shadow-md hover:shadow-xl transition-all ${
-                plan.popular ? "ring-2 ring-primary scale-105" : ""
+              className={`relative transition-all duration-300 ${
+                plan.popular ? "md:scale-105" : "hover:scale-105"
               }`}
             >
+              {/* 3D Folder Tab */}
               {plan.popular && (
-                <Badge className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground">
-                  Most Popular
-                </Badge>
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-20">
+                  <Badge className="bg-gradient-to-r from-primary to-accent text-primary-foreground px-6 py-2 text-sm font-bold shadow-lg">
+                    Most Popular
+                  </Badge>
+                </div>
               )}
 
-              <div className="text-center mb-6">
-                <h3 className="font-heading text-2xl font-bold mb-2">{plan.name}</h3>
-                <p className="text-sm text-muted-foreground mb-4">{plan.description}</p>
-                <div className="mb-4">
-                  <span className="text-4xl font-heading font-bold">
-                    ${isYearly ? plan.price.yearly : plan.price.monthly}
-                  </span>
-                  {plan.name !== "Lifetime" && (
-                    <span className="text-muted-foreground ml-2">
-                      /{isYearly ? "year" : "month"}
+              <div className={`bg-gradient-to-br ${plan.gradient} backdrop-blur-sm rounded-3xl p-8 shadow-xl border-2 ${
+                plan.popular ? "border-primary/50" : "border-white/50"
+              } hover:shadow-2xl transition-all h-full flex flex-col`}>
+                <div className="text-center mb-8">
+                  <h3 className="font-heading text-3xl font-bold mb-3 text-foreground">{plan.name}</h3>
+                  <p className="text-sm text-muted-foreground mb-6">{plan.description}</p>
+                  <div className="mb-6">
+                    <span className="text-5xl font-heading font-bold text-foreground">
+                      ${isYearly ? plan.price.yearly : plan.price.monthly}
                     </span>
-                  )}
+                    {plan.name !== "Lifetime" && (
+                      <span className="text-muted-foreground ml-2 text-lg">
+                        /{isYearly ? "year" : "month"}
+                      </span>
+                    )}
+                  </div>
+                  <Button 
+                    variant={plan.variant} 
+                    className="w-full font-semibold h-12 text-base shadow-lg hover:shadow-xl transition-all" 
+                    size="lg"
+                  >
+                    {plan.cta}
+                  </Button>
                 </div>
-                <Button variant={plan.variant} className="w-full font-semibold" size="lg">
-                  {plan.cta}
-                </Button>
-              </div>
 
-              <ul className="space-y-3">
-                {plan.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-3">
-                    <Check className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                    <span className="text-sm">{feature}</span>
-                  </li>
-                ))}
-              </ul>
+                <ul className="space-y-4 flex-grow">
+                  {plan.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-3">
+                      <div className="w-5 h-5 rounded-full bg-primary/20 flex items-center justify-center shrink-0 mt-0.5">
+                        <Check className="h-3.5 w-3.5 text-primary" strokeWidth={3} />
+                      </div>
+                      <span className="text-sm text-foreground">{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           ))}
         </div>
 
-        <p className="text-center text-sm text-muted-foreground mt-8">
-          All plans include our 30-day money-back guarantee. No questions asked.
-        </p>
+        <div className="text-center mt-12">
+          <p className="text-muted-foreground">
+            All plans include our 30-day money-back guarantee. No questions asked.
+          </p>
+        </div>
       </div>
     </section>
   );

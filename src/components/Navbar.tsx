@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
-import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
+import logo from "@/assets/optimise-cv-logo.png";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -24,34 +24,27 @@ const Navbar = () => {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? "bg-background/95 backdrop-blur-sm shadow-sm" : "bg-transparent"
+        isScrolled ? "bg-background/80 backdrop-blur-md shadow-sm" : "bg-transparent"
       }`}
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-20">
-          {/* Logo */}
+        <div className="flex items-center justify-between h-20 lg:h-24">
+          {/* Logo - Larger */}
           <a href="#" className="flex items-center">
-            <img src="/src/assets/optimise-cv-logo.png" alt="OptimiseCV" className="h-10 lg:h-12" />
+            <img src={logo} alt="OptimiseCV" className="h-14 lg:h-16" />
           </a>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          {/* Desktop Navigation with Glassmorphism */}
+          <div className="hidden md:flex items-center space-x-2">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="text-muted-foreground hover:text-foreground transition-colors font-medium"
+                className="px-6 py-2.5 rounded-full text-muted-foreground hover:text-foreground transition-all font-medium bg-white/40 backdrop-blur-sm hover:bg-white/60 shadow-sm"
               >
                 {link.label}
               </a>
             ))}
-          </div>
-
-          {/* CTA Button */}
-          <div className="hidden md:block">
-            <Button size="lg" className="font-semibold">
-              Build My Resume
-            </Button>
           </div>
 
           {/* Mobile Menu Button */}
@@ -67,21 +60,18 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-background border-t border-border">
-          <div className="container mx-auto px-4 py-4 space-y-4">
+        <div className="md:hidden bg-background/95 backdrop-blur-md border-t border-border">
+          <div className="container mx-auto px-4 py-4 space-y-2">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="block py-2 text-muted-foreground hover:text-foreground transition-colors font-medium"
+                className="block py-3 px-4 text-muted-foreground hover:text-foreground transition-colors font-medium rounded-lg bg-white/40 backdrop-blur-sm hover:bg-white/60"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 {link.label}
               </a>
             ))}
-            <Button size="lg" className="w-full font-semibold">
-              Build My Resume
-            </Button>
           </div>
         </div>
       )}

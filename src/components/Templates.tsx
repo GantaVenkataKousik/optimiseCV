@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Sparkles } from "lucide-react";
 import template1 from "@/assets/template-1.png";
 import template2 from "@/assets/template-2.png";
 import template3 from "@/assets/template-3.png";
@@ -12,6 +13,7 @@ const templates = [
     category: "Corporate",
     image: template1,
     tags: ["ATS-Friendly", "Classic"],
+    color: "from-blue-100/80 to-blue-200/60"
   },
   {
     id: 2,
@@ -19,6 +21,7 @@ const templates = [
     category: "Creative",
     image: template2,
     tags: ["Two-Column", "Visual"],
+    color: "from-pink-100/80 to-pink-200/60"
   },
   {
     id: 3,
@@ -26,6 +29,7 @@ const templates = [
     category: "Corporate",
     image: template3,
     tags: ["Traditional", "Elegant"],
+    color: "from-green-100/80 to-green-200/60"
   },
 ];
 
@@ -34,76 +38,98 @@ const Templates = () => {
   const categories = ["All", "Corporate", "Creative", "Technical"];
 
   return (
-    <section id="templates" className="py-16 lg:py-24">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="templates" className="py-20 lg:py-32 bg-gradient-to-br from-background to-surface relative overflow-hidden">
+      {/* Decorative elements */}
+      <div className="absolute top-20 right-0 w-72 h-72 bg-accent/20 rounded-full blur-3xl opacity-40" />
+      
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <h2 className="font-heading mb-4">
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-accent/10 rounded-2xl mb-6">
+            <Sparkles className="w-8 h-8 text-accent" />
+          </div>
+          <h2 className="font-heading mb-6">
             Pick from World-Class Templates
           </h2>
-          <p className="text-lg text-muted-foreground">
-            Join thousands of successful job seekers who've landed their dream roles using OptimiseCV templates
+          <p className="text-lg text-muted-foreground leading-relaxed">
+            Choose from 30+ recruiter-approved templates designed to pass ATS screens and impress hiring managers. 
+            Each template is crafted for maximum impact.
           </p>
         </div>
 
-        {/* Filter Buttons */}
-        <div className="flex flex-wrap justify-center gap-2 mb-12">
+        {/* Filter Buttons with Glassmorphism */}
+        <div className="flex flex-wrap justify-center gap-3 mb-16">
           {categories.map((category) => (
             <Button
               key={category}
               variant={filter === category ? "default" : "outline"}
               onClick={() => setFilter(category)}
-              className="font-medium"
+              className={`font-medium px-6 transition-all ${
+                filter !== category 
+                  ? "bg-white/60 backdrop-blur-sm hover:bg-white/80 border border-white/50" 
+                  : "shadow-lg"
+              }`}
             >
               {category}
             </Button>
           ))}
         </div>
 
-        {/* Template Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {templates.map((template) => (
+        {/* Template Grid with Card Design */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {templates.map((template, index) => (
             <div
               key={template.id}
-              className="group relative bg-card rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300"
+              className="group relative"
+              style={{ animationDelay: `${index * 100}ms` }}
             >
-              <div className="aspect-[3/4] overflow-hidden bg-surface">
-                <img
-                  src={template.image}
-                  alt={`${template.name} CV template`}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-              </div>
+              {/* 3D Folder Tab */}
+              <div className={`absolute -top-4 left-8 w-24 h-8 bg-gradient-to-br ${template.color} rounded-t-xl border-t border-x border-white/50 shadow-sm z-20`} />
               
-              {/* Overlay on Hover */}
-              <div className="absolute inset-0 bg-primary/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                <div className="text-center space-y-4 p-6">
-                  <h3 className="font-heading text-white text-2xl">{template.name}</h3>
-                  <div className="flex flex-wrap gap-2 justify-center">
+              {/* Main Card */}
+              <div className={`bg-gradient-to-br ${template.color} backdrop-blur-sm rounded-2xl overflow-hidden shadow-lg border border-white/50 transition-all duration-300 group-hover:shadow-2xl group-hover:-translate-y-2`}>
+                <div className="aspect-[3/4] overflow-hidden bg-white/40 m-4 rounded-xl">
+                  <img
+                    src={template.image}
+                    alt={`${template.name} CV template`}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                
+                {/* Template Info */}
+                <div className="p-6 bg-white/40 backdrop-blur-sm">
+                  <div className="flex items-center justify-between mb-3">
+                    <div>
+                      <h3 className="font-heading font-bold text-xl text-foreground">{template.name}</h3>
+                      <p className="text-sm text-muted-foreground">{template.category}</p>
+                    </div>
+                    <Button 
+                      size="sm" 
+                      className="opacity-0 group-hover:opacity-100 transition-opacity shadow-lg"
+                    >
+                      Use
+                    </Button>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
                     {template.tags.map((tag) => (
-                      <Badge key={tag} variant="secondary" className="bg-white/20 text-white border-white/40">
+                      <Badge key={tag} variant="secondary" className="bg-white/60 backdrop-blur-sm text-xs">
                         {tag}
                       </Badge>
                     ))}
                   </div>
-                  <Button variant="secondary" size="lg" className="font-semibold">
-                    Use This Template
-                  </Button>
                 </div>
-              </div>
-
-              {/* Template Info */}
-              <div className="p-4">
-                <h3 className="font-heading font-semibold text-lg">{template.name}</h3>
-                <p className="text-sm text-muted-foreground">{template.category}</p>
               </div>
             </div>
           ))}
         </div>
 
         {/* View All Button */}
-        <div className="text-center mt-12">
-          <Button variant="outline" size="lg" className="font-semibold">
+        <div className="text-center mt-16">
+          <Button 
+            size="lg" 
+            variant="outline" 
+            className="font-semibold px-10 bg-white/60 backdrop-blur-sm hover:bg-white/80 border-2 shadow-sm hover:shadow-lg transition-all"
+          >
             View All 30+ Templates
           </Button>
         </div>
