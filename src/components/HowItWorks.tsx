@@ -29,10 +29,11 @@ const steps = [
 
 const HowItWorks = () => {
   return (
-    <section id="how-it-works" className="py-20 lg:py-32 bg-gradient-to-br from-surface via-background to-accent/10 relative overflow-hidden">
-      {/* Decorative elements */}
-      <div className="absolute top-10 left-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl opacity-40" />
-      <div className="absolute bottom-10 right-10 w-72 h-72 bg-accent/10 rounded-full blur-3xl opacity-40" />
+    <section id="how-it-works" className="py-20 lg:py-32 bg-gradient-to-br from-orange-50/30 via-pink-50/20 to-purple-50/30 relative overflow-hidden">
+      {/* Decorative gradient blobs matching testimonials */}
+      <div className="absolute top-20 right-20 w-96 h-96 bg-gradient-to-br from-pink-200/40 to-orange-200/30 rounded-full blur-3xl opacity-70 animate-pulse" />
+      <div className="absolute bottom-40 left-10 w-96 h-96 bg-gradient-to-tr from-blue-200/40 to-purple-200/30 rounded-full blur-3xl opacity-70 animate-pulse" style={{ animationDelay: '1s' }} />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gradient-to-br from-green-200/20 to-teal-200/20 rounded-full blur-3xl opacity-60" />
       
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}

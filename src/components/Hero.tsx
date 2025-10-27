@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Star, Sparkles, Zap } from "lucide-react";
-import heroProduct from "@/assets/hero-product.png";
+import resumeMockup from "@/assets/resume-mockup.png";
 
 const Hero = () => {
   return (
@@ -80,20 +80,34 @@ const Hero = () => {
             </div>
           </div>
 
-          {/* Right content - Product Image */}
-          <div className="relative">
+          {/* Right content - Resume Image with animations */}
+          <div className="relative flex justify-center lg:justify-end">
             {/* Decorative elements */}
-            <div className="absolute -top-6 -right-6 w-72 h-72 bg-accent/20 rounded-full blur-3xl opacity-50" />
-            <div className="absolute -bottom-6 -left-6 w-72 h-72 bg-primary/20 rounded-full blur-3xl opacity-50" />
+            <div className="absolute -top-10 -right-10 w-80 h-80 bg-gradient-to-br from-accent/30 to-primary/20 rounded-full blur-3xl opacity-60 animate-pulse" />
+            <div className="absolute -bottom-10 -left-10 w-80 h-80 bg-gradient-to-tl from-primary/20 to-accent/30 rounded-full blur-3xl opacity-60 animate-pulse" style={{ animationDelay: '1.5s' }} />
             
-            {/* Main product image - tilted and static */}
-            <div className="relative transform rotate-2">
-              <div className="relative bg-gradient-to-br from-accent/10 to-primary/10 backdrop-blur-sm rounded-3xl p-6 shadow-2xl border border-white/50">
+            {/* Stacked PDF papers effect in background */}
+            <div className="absolute top-8 right-8 w-64 h-80 bg-white/40 backdrop-blur-sm rounded-2xl shadow-xl border border-white/60 transform rotate-6 animate-pdf-stack" style={{ animationDelay: '0.5s' }} />
+            <div className="absolute top-4 right-4 w-64 h-80 bg-white/50 backdrop-blur-sm rounded-2xl shadow-xl border border-white/60 transform rotate-3 animate-pdf-stack" style={{ animationDelay: '1s' }} />
+            
+            {/* Main resume image - tilted and static with hover effect */}
+            <div className="relative transform rotate-2 hover:rotate-0 transition-transform duration-500 group">
+              <div className="relative bg-gradient-to-br from-white/80 to-white/60 backdrop-blur-md rounded-3xl p-4 shadow-2xl border-2 border-white/70 hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)] transition-all duration-500">
                 <img
-                  src={heroProduct}
-                  alt="OptimiseCV product interface showing professional CV templates"
-                  className="w-full h-auto rounded-xl shadow-xl"
+                  src={resumeMockup}
+                  alt="Professional CV resume template showcasing modern design and ATS-friendly layout"
+                  className="w-64 h-auto rounded-2xl shadow-lg"
                 />
+                {/* Shine effect overlay */}
+                <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/20 to-transparent opacity-0 group-hover:opacity-100 group-hover:animate-shine transition-opacity rounded-3xl" />
+              </div>
+              
+              {/* Floating badges */}
+              <div className="absolute -top-4 -left-4 bg-gradient-to-br from-green-400/90 to-green-500/90 backdrop-blur-sm text-white px-4 py-2 rounded-full shadow-lg text-sm font-bold animate-pulse-glow">
+                ✓ ATS Ready
+              </div>
+              <div className="absolute -bottom-4 -right-4 bg-gradient-to-br from-blue-400/90 to-blue-500/90 backdrop-blur-sm text-white px-4 py-2 rounded-full shadow-lg text-sm font-bold animate-pulse-glow" style={{ animationDelay: '0.5s' }}>
+                PDF Export
               </div>
             </div>
           </div>

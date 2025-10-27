@@ -57,10 +57,11 @@ const Pricing = () => {
   const [isYearly, setIsYearly] = useState(true);
 
   return (
-    <section id="pricing" className="py-20 lg:py-32 bg-gradient-to-br from-surface via-background to-primary/5 relative overflow-hidden">
-      {/* Decorative elements */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-accent/10 rounded-full blur-3xl opacity-50" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl opacity-50" />
+    <section id="pricing" className="py-20 lg:py-32 bg-gradient-to-br from-orange-50/30 via-pink-50/20 to-purple-50/30 relative overflow-hidden">
+      {/* Decorative gradient blobs matching testimonials */}
+      <div className="absolute top-20 right-20 w-96 h-96 bg-gradient-to-br from-pink-200/40 to-orange-200/30 rounded-full blur-3xl opacity-70 animate-pulse" />
+      <div className="absolute bottom-40 left-10 w-96 h-96 bg-gradient-to-tr from-blue-200/40 to-purple-200/30 rounded-full blur-3xl opacity-70 animate-pulse" style={{ animationDelay: '1s' }} />
+      <div className="absolute top-1/3 left-1/3 w-80 h-80 bg-gradient-to-bl from-green-200/30 to-cyan-200/20 rounded-full blur-3xl opacity-60" />
       
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
