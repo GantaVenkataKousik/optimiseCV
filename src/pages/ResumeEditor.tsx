@@ -3,8 +3,7 @@ import { Resume } from "@/types/resume";
 import { loadResume, saveResume, getInitialResume, clearResume } from "@/lib/resumeStorage";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { AlertCircle, FileText, Download, Upload, Trash2 } from "lucide-react";
-import { Alert, AlertDescription } from "@/components/ui/alert";
+import { FileText, Download, Trash2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import BasicsEditor from "@/components/resume-editor/BasicsEditor";
 import WorkEditor from "@/components/resume-editor/WorkEditor";
@@ -13,6 +12,7 @@ import SkillsEditor from "@/components/resume-editor/SkillsEditor";
 import ResumePreview from "@/components/resume-editor/ResumePreview";
 import ATSAnalyzer from "@/components/resume-editor/ATSAnalyzer";
 import { exportToPDF, exportToText } from "@/lib/exportResume";
+import logo from "@/assets/optimise-cv-logo.png";
 
 const ResumeEditor = () => {
   const [resume, setResume] = useState<Resume>(getInitialResume());
@@ -82,31 +82,33 @@ const ResumeEditor = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="border-b border-border bg-card sticky top-0 z-50">
+    <div className="min-h-screen bg-gradient-to-br from-background via-surface to-background">
+      {/* Header with gradient */}
+      <header className="bg-gradient-to-r from-primary via-accent to-primary/90 backdrop-blur-sm sticky top-0 z-50 shadow-lg">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-bold text-foreground">Resume Builder</h1>
-              <p className="text-sm text-muted-foreground flex items-center gap-2 mt-1">
-                <AlertCircle className="w-4 h-4" />
-                Everything stays in your browser - 100% private
-              </p>
+            <div className="flex items-center gap-4">
+              <img src={logo} alt="OptimiseCV" className="h-12" />
+              <div>
+                <h1 className="text-2xl font-bold text-primary-foreground">Resume Builder</h1>
+                <p className="text-sm text-primary-foreground/80 flex items-center gap-2 mt-1">
+                  100% Private & Secure
+                </p>
+              </div>
             </div>
             
             <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm" onClick={handleExportText}>
+              <Button variant="secondary" size="sm" onClick={handleExportText} className="bg-white/20 text-white hover:bg-white/30 border-white/40">
                 <FileText className="w-4 h-4 mr-2" />
-                Export TXT
+                TXT
               </Button>
-              <Button variant="outline" size="sm" onClick={handleExportPDF}>
+              <Button variant="secondary" size="sm" onClick={handleExportPDF} className="bg-white/20 text-white hover:bg-white/30 border-white/40">
                 <Download className="w-4 h-4 mr-2" />
-                Export PDF
+                PDF
               </Button>
-              <Button variant="destructive" size="sm" onClick={handleClearData}>
+              <Button variant="destructive" size="sm" onClick={handleClearData} className="bg-destructive/90 hover:bg-destructive">
                 <Trash2 className="w-4 h-4 mr-2" />
-                Clear Data
+                Clear
               </Button>
             </div>
           </div>
@@ -115,23 +117,17 @@ const ResumeEditor = () => {
 
       {/* Main Content */}
       <div className="container mx-auto px-4 py-8">
-        <Alert className="mb-6">
-          <AlertCircle className="h-4 w-4" />
-          <AlertDescription>
-            Your resume is automatically saved to your browser's local storage. No data is sent to any server.
-          </AlertDescription>
-        </Alert>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Editor Panel */}
           <div className="space-y-6">
-            <Tabs value={activeTab} onValueChange={setActiveTab}>
-              <TabsList className="grid w-full grid-cols-5">
-                <TabsTrigger value="basics">Basics</TabsTrigger>
-                <TabsTrigger value="work">Work</TabsTrigger>
-                <TabsTrigger value="education">Education</TabsTrigger>
-                <TabsTrigger value="skills">Skills</TabsTrigger>
-                <TabsTrigger value="ats">ATS</TabsTrigger>
+            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+              <TabsList className="grid w-full grid-cols-5 h-auto p-2 bg-card/80 backdrop-blur-sm border border-border/50 shadow-lg">
+                <TabsTrigger value="basics" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-accent data-[state=active]:text-white py-3 text-sm font-semibold">Basics</TabsTrigger>
+                <TabsTrigger value="work" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-accent data-[state=active]:text-white py-3 text-sm font-semibold">Work</TabsTrigger>
+                <TabsTrigger value="education" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-accent data-[state=active]:text-white py-3 text-sm font-semibold">Education</TabsTrigger>
+                <TabsTrigger value="skills" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-accent data-[state=active]:text-white py-3 text-sm font-semibold">Skills</TabsTrigger>
+                <TabsTrigger value="ats" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-accent data-[state=active]:text-white py-3 text-sm font-semibold">ATS</TabsTrigger>
               </TabsList>
 
               <TabsContent value="basics" className="mt-6">
@@ -170,7 +166,9 @@ const ResumeEditor = () => {
 
           {/* Preview Panel */}
           <div className="lg:sticky lg:top-24 lg:h-[calc(100vh-8rem)]">
-            <ResumePreview resume={resume} />
+            <div className="rounded-xl overflow-hidden shadow-2xl border border-border/50 bg-card/80 backdrop-blur-sm">
+              <ResumePreview resume={resume} />
+            </div>
           </div>
         </div>
       </div>
