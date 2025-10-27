@@ -164,6 +164,38 @@ All colors MUST be HSL.
   }
 }
 
+@keyframes pdf-float {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-15px) translateX(10px) rotate(2deg);
+  }
+  66% {
+    transform: translateY(-10px) translateX(-10px) rotate(-2deg);
+  }
+}
+
+@keyframes pdf-slide-in {
+  0% {
+    transform: translateX(-100%) rotate(-10deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes pdf-stack {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+  }
+  50% {
+    transform: translateY(-8px) translateX(8px);
+  }
+}
+
 .animate-float {
   animation: float 6s ease-in-out infinite;
 }
@@ -181,4 +213,16 @@ All colors MUST be HSL.
 
 .animate-pulse-glow {
   animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-pdf-float {
+  animation: pdf-float 6s ease-in-out infinite;
+}
+
+.animate-pdf-slide-in {
+  animation: pdf-slide-in 0.8s ease-out forwards;
+}
+
+.animate-pdf-stack {
+  animation: pdf-stack 4s ease-in-out infinite;
 }
