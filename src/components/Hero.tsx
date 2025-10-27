@@ -6,8 +6,10 @@ import resume1 from "@/assets/resume-1.png";
 import resume2 from "@/assets/resume-2.png";
 import resume3 from "@/assets/resume-3.png";
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const Hero = () => {
+  const navigate = useNavigate();
   const [api, setApi] = useState<any>();
   const [current, setCurrent] = useState(0);
   
@@ -63,6 +65,7 @@ const Hero = () => {
               <Button 
                 size="lg" 
                 className="text-base font-semibold group px-8 h-11 relative overflow-hidden animate-shine shadow-lg hover:shadow-xl transition-all animate-pulse-glow"
+                onClick={() => navigate("/editor")}
               >
                 <span className="relative z-10 flex items-center text-primary-foreground">
                   Build My CV for Free
