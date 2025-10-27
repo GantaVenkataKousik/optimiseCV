@@ -1,8 +1,32 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Star, Sparkles, Zap } from "lucide-react";
-import resumeMockup from "@/assets/resume-mockup.png";
+import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
+import Autoplay from "embla-carousel-autoplay";
+import resume1 from "@/assets/resume-1.png";
+import resume2 from "@/assets/resume-2.png";
+import resume3 from "@/assets/resume-3.png";
+import { useEffect, useState } from "react";
 
 const Hero = () => {
+  const [api, setApi] = useState<any>();
+  const [current, setCurrent] = useState(0);
+  
+  const resumes = [
+    { src: resume1, alt: "Professional blue-themed CV template for Software Engineer" },
+    { src: resume2, alt: "Modern CV template with professional summary" },
+    { src: resume3, alt: "Clean CV template with photo and skills section" }
+  ];
+
+  useEffect(() => {
+    if (!api) return;
+
+    setCurrent(api.selectedScrollSnap());
+
+    api.on("select", () => {
+      setCurrent(api.selectedScrollSnap());
+    });
+  }, [api]);
+
   return (
     <section className="pt-32 pb-20 lg:pt-40 lg:pb-32 relative overflow-hidden">
       {/* Animated gradient background */}
@@ -80,15 +104,51 @@ const Hero = () => {
             </div>
           </div>
 
-          {/* Right content - Resume Image with animations */}
-          <div className="relative flex justify-center lg:justify-end">
-            {/* Main resume image - clean without background */}
-            <div className="relative transform rotate-2 hover:rotate-0 transition-transform duration-500">
-              <img
-                src={resumeMockup}
-                alt="Professional CV resume template showcasing modern design and ATS-friendly layout"
-                className="w-56 lg:w-72 h-auto drop-shadow-2xl hover:drop-shadow-[0_25px_50px_rgba(0,0,0,0.25)] transition-all duration-500"
-              />
+          {/* Right content - Resume Carousel */}
+          <div className="relative flex flex-col items-center lg:items-end gap-6">
+            <Carousel
+              setApi={setApi}
+              opts={{
+                align: "center",
+                loop: true,
+              }}
+              plugins={[
+                Autoplay({
+                  delay: 2000,
+                  stopOnInteraction: false,
+                }),
+              ]}
+              className="w-full max-w-xs lg:max-w-md"
+            >
+              <CarouselContent>
+                {resumes.map((resume, index) => (
+                  <CarouselItem key={index}>
+                    <div className="relative transform hover:scale-105 transition-all duration-500 animate-fade-in">
+                      <img
+                        src={resume.src}
+                        alt={resume.alt}
+                        className="w-full h-auto drop-shadow-2xl hover:drop-shadow-[0_25px_50px_rgba(0,0,0,0.25)] transition-all duration-500"
+                      />
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+            </Carousel>
+            
+            {/* Dots Navigation */}
+            <div className="flex gap-2">
+              {resumes.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => api?.scrollTo(index)}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    current === index 
+                      ? "w-8 bg-accent" 
+                      : "w-2 bg-accent/30 hover:bg-accent/50"
+                  }`}
+                  aria-label={`Go to resume ${index + 1}`}
+                />
+              ))}
             </div>
           </div>
         </div>
