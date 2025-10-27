@@ -91,16 +91,8 @@ const Hero = () => {
               <img
                 src={resumeMockup}
                 alt="Professional CV resume template showcasing modern design and ATS-friendly layout"
-                className="w-64 h-auto rounded-2xl shadow-2xl hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.3)] transition-all duration-500"
+                className="w-full max-w-md lg:max-w-lg h-auto rounded-2xl shadow-2xl hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.3)] transition-all duration-500"
               />
-              
-              {/* Floating badges */}
-              <div className="absolute -top-4 -left-4 bg-gradient-to-br from-green-400/90 to-green-500/90 backdrop-blur-sm text-white px-4 py-2 rounded-full shadow-lg text-sm font-bold animate-pulse-glow">
-                ✓ ATS Ready
-              </div>
-              <div className="absolute -bottom-4 -right-4 bg-gradient-to-br from-blue-400/90 to-blue-500/90 backdrop-blur-sm text-white px-4 py-2 rounded-full shadow-lg text-sm font-bold animate-pulse-glow" style={{ animationDelay: '0.5s' }}>
-                PDF Export
-              </div>
             </div>
           </div>
         </div>
