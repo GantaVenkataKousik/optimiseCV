@@ -1,119 +1,126 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Star, CheckCircle2, TrendingUp, Users } from "lucide-react";
+import { ArrowRight, Star, Sparkles, Zap } from "lucide-react";
 import heroProduct from "@/assets/hero-product.png";
 
 const Hero = () => {
   return (
-    <section className="pt-32 pb-20 lg:pt-40 lg:pb-32 bg-gradient-to-br from-accent/20 via-background to-primary/10 relative overflow-hidden">
-      {/* Decorative gradient orbs */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-accent/30 rounded-full blur-3xl opacity-50" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-primary/20 rounded-full blur-3xl opacity-50" />
+    <section className="pt-32 pb-20 lg:pt-40 lg:pb-32 relative overflow-hidden">
+      {/* Animated gradient background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-accent/10 via-background to-primary/5" />
+      
+      {/* Animated gradient orbs */}
+      <div className="absolute top-20 right-10 w-96 h-96 bg-accent/20 rounded-full blur-3xl opacity-60 animate-pulse" />
+      <div className="absolute bottom-20 left-10 w-96 h-96 bg-primary/15 rounded-full blur-3xl opacity-60 animate-pulse" style={{ animationDelay: '1s' }} />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/10 rounded-full blur-3xl opacity-40" />
       
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center max-w-4xl mx-auto mb-16 space-y-8">
-          {/* Main Heading */}
-          <div className="space-y-6">
-            <h1 className="font-heading text-balance leading-tight">
-              Create a CV That Opens Doors to Your Dream Career
-            </h1>
-            <p className="text-lg lg:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              Build professional, ATS-optimized CVs in minutes with AI-powered suggestions. 
-              Join thousands of job seekers landing 38% more interviews at top companies worldwide.
-            </p>
-          </div>
-
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="text-base font-semibold group px-8 h-12 shadow-lg hover:shadow-xl transition-all">
-              Build My CV for Free
-              <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-            </Button>
-            <Button 
-              size="lg" 
-              variant="outline" 
-              className="text-base font-semibold px-8 h-12 bg-white/60 backdrop-blur-sm hover:bg-white/80 border-2"
-            >
-              Explore Templates
-            </Button>
-          </div>
-
-          {/* Social Proof */}
-          <div className="flex flex-col sm:flex-row items-center gap-6 justify-center pt-6">
-            <div className="flex items-center gap-2">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="h-5 w-5 fill-accent text-accent" />
-              ))}
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          {/* Left content */}
+          <div className="text-center lg:text-left space-y-8">
+            {/* Badge */}
+            <div className="inline-flex items-center gap-2 bg-accent/10 backdrop-blur-sm border border-accent/20 rounded-full px-4 py-2 text-sm font-medium text-accent">
+              <Sparkles className="w-4 h-4" />
+              <span>AI-Powered CV Builder</span>
             </div>
-            <p className="text-sm text-muted-foreground">
-              <span className="font-semibold text-foreground text-lg">4.9/5</span> from 14,765+ reviews
-            </p>
-          </div>
-        </div>
 
-        {/* Feature Cards Grid */}
-        <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto mb-12">
-          {/* Card 1 */}
-          <div className="bg-gradient-to-br from-blue-50/80 to-blue-100/60 backdrop-blur-sm rounded-2xl p-8 shadow-lg border border-white/50 relative overflow-hidden">
-            <div className="absolute -top-4 -right-4 w-24 h-24 bg-blue-200/40 rounded-full blur-2xl" />
-            <div className="relative z-10">
-              <div className="w-14 h-14 bg-blue-500/20 rounded-xl flex items-center justify-center mb-4">
-                <CheckCircle2 className="w-7 h-7 text-blue-600" />
-              </div>
-              <h3 className="font-heading text-xl font-bold mb-3 text-foreground">
-                ATS-Friendly Templates
-              </h3>
-              <p className="text-muted-foreground text-sm leading-relaxed mb-4">
-                Pass automated resume screens with templates engineered for Applicant Tracking Systems.
+            {/* Main Heading */}
+            <div className="space-y-6">
+              <h1 className="font-heading text-balance leading-tight">
+                Create a CV That Opens Doors to Your Dream Career
+              </h1>
+              <p className="text-lg lg:text-xl text-muted-foreground leading-relaxed">
+                Build professional, ATS-optimized CVs in minutes with AI-powered suggestions. 
+                Join thousands of job seekers landing <span className="text-accent font-semibold">38% more interviews</span> at top companies.
               </p>
-              <div className="flex items-center gap-2 text-blue-600 font-semibold text-sm">
-                <span>98% Pass Rate</span>
-                <TrendingUp className="w-4 h-4" />
-              </div>
             </div>
-          </div>
 
-          {/* Card 2 - Center (Image) */}
-          <div className="bg-gradient-to-br from-accent/20 to-primary/20 backdrop-blur-sm rounded-2xl p-4 shadow-lg border border-white/50 relative overflow-hidden">
-            <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-accent/10 to-primary/10 blur-xl" />
-            <div className="relative z-10 h-full flex items-center justify-center">
-              <img
-                src={heroProduct}
-                alt="OptimiseCV product interface"
-                className="w-full h-auto rounded-lg shadow-xl"
-              />
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row gap-4 lg:justify-start justify-center">
+              <Button 
+                size="lg" 
+                className="text-base font-semibold group px-8 h-11 relative overflow-hidden animate-shine shadow-lg hover:shadow-xl transition-all animate-pulse-glow"
+              >
+                <span className="relative z-10 flex items-center text-primary-foreground">
+                  Build My CV for Free
+                  <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                </span>
+              </Button>
+              <Button 
+                size="lg" 
+                variant="outline" 
+                className="text-base font-semibold px-8 h-11 bg-background/60 backdrop-blur-sm hover:bg-background/80 border-2 border-accent/20 hover:border-accent/40 transition-all group"
+              >
+                <Zap className="mr-2 h-5 w-5 text-accent group-hover:scale-110 transition-transform" />
+                Explore Templates
+              </Button>
             </div>
-          </div>
 
-          {/* Card 3 */}
-          <div className="bg-gradient-to-br from-green-50/80 to-green-100/60 backdrop-blur-sm rounded-2xl p-8 shadow-lg border border-white/50 relative overflow-hidden">
-            <div className="absolute -top-4 -left-4 w-24 h-24 bg-green-200/40 rounded-full blur-2xl" />
-            <div className="relative z-10">
-              <div className="w-14 h-14 bg-green-500/20 rounded-xl flex items-center justify-center mb-4">
-                <Users className="w-7 h-7 text-green-600" />
+            {/* Social Proof */}
+            <div className="flex flex-col sm:flex-row items-center lg:items-start gap-6 pt-4">
+              <div className="flex items-center gap-2">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="h-5 w-5 fill-accent text-accent" />
+                ))}
               </div>
-              <h3 className="font-heading text-xl font-bold mb-3 text-foreground">
-                Trusted by Thousands
-              </h3>
-              <p className="text-muted-foreground text-sm leading-relaxed mb-4">
-                Join professionals at Google, Microsoft, Amazon, and other leading companies.
+              <p className="text-sm text-muted-foreground">
+                <span className="font-semibold text-foreground text-lg">4.9/5</span> from 14,765+ reviews
               </p>
-              <div className="flex items-center gap-2 text-green-600 font-semibold text-sm">
-                <span>14,765+ Users</span>
-                <Users className="w-4 h-4" />
+            </div>
+
+            {/* Company Logos */}
+            <div className="pt-6">
+              <p className="text-xs text-muted-foreground mb-4 font-medium uppercase tracking-wide">Trusted by candidates at:</p>
+              <div className="flex flex-wrap items-center gap-6 lg:justify-start justify-center opacity-50">
+                <span className="font-semibold text-lg hover:opacity-100 transition-opacity cursor-default">Google</span>
+                <span className="font-semibold text-lg hover:opacity-100 transition-opacity cursor-default">Microsoft</span>
+                <span className="font-semibold text-lg hover:opacity-100 transition-opacity cursor-default">Apple</span>
+                <span className="font-semibold text-lg hover:opacity-100 transition-opacity cursor-default">Amazon</span>
+                <span className="font-semibold text-lg hover:opacity-100 transition-opacity cursor-default">Meta</span>
               </div>
             </div>
           </div>
-        </div>
 
-        {/* Company Logos */}
-        <div className="text-center">
-          <p className="text-sm text-muted-foreground mb-6 font-medium">Trusted by candidates hired at:</p>
-          <div className="flex flex-wrap items-center gap-8 justify-center opacity-60">
-            <span className="font-semibold text-xl">Google</span>
-            <span className="font-semibold text-xl">Microsoft</span>
-            <span className="font-semibold text-xl">Apple</span>
-            <span className="font-semibold text-xl">Amazon</span>
-            <span className="font-semibold text-xl">Meta</span>
+          {/* Right content - Product Image */}
+          <div className="relative">
+            {/* Decorative elements */}
+            <div className="absolute -top-6 -right-6 w-72 h-72 bg-accent/20 rounded-full blur-3xl opacity-50" />
+            <div className="absolute -bottom-6 -left-6 w-72 h-72 bg-primary/20 rounded-full blur-3xl opacity-50" />
+            
+            {/* Main product image with floating animation */}
+            <div className="relative animate-float">
+              <div className="relative bg-gradient-to-br from-accent/10 to-primary/10 backdrop-blur-sm rounded-3xl p-6 shadow-2xl border border-white/50">
+                <img
+                  src={heroProduct}
+                  alt="OptimiseCV product interface showing professional CV templates"
+                  className="w-full h-auto rounded-xl shadow-xl transform hover:scale-105 transition-transform duration-500"
+                />
+                
+                {/* Floating stats badges */}
+                <div className="absolute -top-4 -left-4 bg-background/95 backdrop-blur-sm rounded-2xl p-4 shadow-xl border border-accent/20 animate-pulse">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 bg-accent/20 rounded-full flex items-center justify-center">
+                      <Zap className="w-5 h-5 text-accent" />
+                    </div>
+                    <div>
+                      <p className="text-xs text-muted-foreground">ATS Pass Rate</p>
+                      <p className="text-lg font-bold text-accent">98%</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="absolute -bottom-4 -right-4 bg-background/95 backdrop-blur-sm rounded-2xl p-4 shadow-xl border border-primary/20 animate-pulse" style={{ animationDelay: '0.5s' }}>
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center">
+                      <Sparkles className="w-5 h-5 text-primary" />
+                    </div>
+                    <div>
+                      <p className="text-xs text-muted-foreground">Active Users</p>
+                      <p className="text-lg font-bold text-primary">14.7K+</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
