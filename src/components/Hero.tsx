@@ -11,10 +11,10 @@ const Hero = () => {
           <div className="space-y-8 text-center lg:text-left">
             <div className="space-y-4">
               <h1 className="font-heading text-balance">
-                Create a Resume That Gets You Hired
+                Create a CV That Opens Doors
               </h1>
               <p className="text-lg lg:text-xl text-muted-foreground max-w-prose mx-auto lg:mx-0">
-                Build professional, ATS-optimized resumes in minutes with AI-powered suggestions. 
+                Build professional, ATS-optimized CVs in minutes with AI-powered suggestions. 
                 Join thousands landing 38% more interviews at top companies.
               </p>
             </div>
@@ -59,7 +59,7 @@ const Hero = () => {
             <div className="relative rounded-lg overflow-hidden shadow-2xl">
               <img
                 src={heroProduct}
-                alt="ResumeAI product interface showing resume builder"
+                alt="OptimiseCV product interface showing CV builder"
                 className="w-full h-auto"
               />
             </div>

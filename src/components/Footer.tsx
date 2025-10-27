@@ -5,7 +5,8 @@ const Footer = () => {
 
   const footerLinks = {
     product: [
-      { label: "Resume Builder", href: "#" },
+      {
+        label: "CV Builder", href: "#" },
       { label: "Templates", href: "#templates" },
       { label: "Cover Letters", href: "#" },
       { label: "Pricing", href: "#pricing" },
@@ -36,12 +37,11 @@ const Footer = () => {
         <div className="grid grid-cols-2 md:grid-cols-5 gap-8 mb-12">
           {/* Brand Column */}
           <div className="col-span-2 md:col-span-1">
-            <a href="#" className="flex items-center space-x-2 font-heading font-bold text-xl mb-4">
-              <span className="text-primary">Resume</span>
-              <span>AI</span>
+            <a href="#" className="flex items-center mb-4">
+              <img src="/src/assets/optimise-cv-logo.png" alt="OptimiseCV" className="h-8" />
             </a>
             <p className="text-sm text-background/70 mb-6">
-              Build professional resumes that get you hired faster.
+              Build professional CVs that get you hired faster.
             </p>
             <div className="flex gap-4">
               <a href="#" className="hover:text-primary transition-colors" aria-label="Facebook">
@@ -132,7 +132,7 @@ const Footer = () => {
         <div className="border-t border-background/20 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-sm text-background/70">
-              © {currentYear} ResumeAI. All rights reserved.
+              © {currentYear} OptimiseCV. All rights reserved.
             </p>
             <p className="text-sm text-background/70">
               Made with ❤️ for job seekers worldwide

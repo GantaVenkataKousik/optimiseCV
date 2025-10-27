@@ -30,9 +30,8 @@ const Navbar = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
-          <a href="#" className="flex items-center space-x-2 font-heading font-bold text-xl lg:text-2xl">
-            <span className="text-primary">Resume</span>
-            <span className="text-foreground">AI</span>
+          <a href="#" className="flex items-center">
+            <img src="/src/assets/optimise-cv-logo.png" alt="OptimiseCV" className="h-10 lg:h-12" />
           </a>
 
           {/* Desktop Navigation */}

@@ -9,7 +9,7 @@ const plans = [
     price: { monthly: 0, yearly: 0 },
     description: "Perfect for getting started",
     features: [
-      "1 resume",
+      "1 CV",
       "Basic templates",
       "PDF export",
       "Email support",
@@ -22,7 +22,7 @@ const plans = [
     price: { monthly: 12, yearly: 96 },
     description: "Best for active job seekers",
     features: [
-      "Unlimited resumes",
+      "Unlimited CVs",
       "All 30+ templates",
       "AI-powered suggestions",
       "PDF & DOCX export",
@@ -62,7 +62,7 @@ const Pricing = () => {
             Simple, Transparent Pricing
           </h2>
           <p className="text-lg text-muted-foreground mb-8">
-            Start free, upgrade when you're ready. 30-day money-back guarantee.
+            Choose the OptimiseCV plan that works best for your job search journey
           </p>
 
           {/* Billing Toggle */}

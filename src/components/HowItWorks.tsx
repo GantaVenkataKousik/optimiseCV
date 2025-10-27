@@ -1,32 +1,33 @@
 import { FileText, Sparkles, Download } from "lucide-react";
+import howItWorksVisual from "@/assets/how-it-works-visual.png";
 
 const steps = [
   {
     number: "01",
     icon: FileText,
     title: "Choose Your Template",
-    description: "Pick from 30+ ATS-optimized templates tailored to your industry and role.",
+    description: "Select from 30+ professionally designed, ATS-optimized templates tailored to your industry and career level.",
   },
   {
     number: "02",
     icon: Sparkles,
-    title: "Import or Build with AI",
-    description: "Paste your experience or upload an old resume—our AI suggests improvements instantly.",
+    title: "Build with AI Assistance",
+    description: "Import your existing resume or start fresh. Our AI suggests impactful content, quantifies achievements, and optimizes keywords.",
   },
   {
     number: "03",
     icon: Download,
     title: "Export & Apply",
-    description: "Download as PDF or DOCX, perfectly formatted and ready to land interviews.",
+    description: "Download your polished resume in PDF or DOCX format—perfectly formatted and ready to help you land interviews.",
   },
 ];
 
 const HowItWorks = () => {
   return (
-    <section id="how-it-works" className="py-16 lg:py-24 bg-surface">
+    <section id="how-it-works" className="py-16 lg:py-24 bg-gradient-to-b from-background to-surface">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-12">
           <h2 className="font-heading mb-4">
             Build Your Resume in 3 Simple Steps
           </h2>
@@ -35,30 +36,34 @@ const HowItWorks = () => {
           </p>
         </div>
 
-        {/* Steps */}
-        <div className="grid md:grid-cols-3 gap-12 lg:gap-16">
-          {steps.map((step, index) => (
-            <div key={step.number} className="relative">
-              {/* Connector Line - Desktop Only */}
-              {index < steps.length - 1 && (
-                <div className="hidden md:block absolute top-16 left-[60%] w-full h-0.5 bg-border -z-10" />
-              )}
+        {/* Visual Illustration */}
+        <div className="mb-16 max-w-5xl mx-auto">
+          <img 
+            src={howItWorksVisual} 
+            alt="How OptimiseCV works - three simple steps" 
+            className="w-full h-auto rounded-xl shadow-lg"
+          />
+        </div>
 
-              <div className="text-center space-y-4">
-                {/* Icon Circle */}
-                <div className="relative inline-block">
-                  <div className="w-32 h-32 mx-auto bg-primary/10 rounded-full flex items-center justify-center">
-                    <step.icon className="w-14 h-14 text-primary" strokeWidth={1.5} />
-                  </div>
-                  <div className="absolute -top-2 -right-2 w-12 h-12 bg-primary text-primary-foreground rounded-full flex items-center justify-center font-heading font-bold text-sm">
-                    {step.number}
-                  </div>
+        {/* Steps Grid */}
+        <div className="grid md:grid-cols-3 gap-8 lg:gap-12 max-w-6xl mx-auto">
+          {steps.map((step, index) => (
+            <div key={step.number} className="relative bg-card rounded-xl p-8 shadow-sm hover:shadow-md transition-shadow">
+              {/* Step Number Badge */}
+              <div className="absolute -top-4 left-8 w-12 h-12 bg-primary text-primary-foreground rounded-full flex items-center justify-center font-heading font-bold text-lg shadow-lg">
+                {step.number}
+              </div>
+
+              <div className="space-y-4 pt-4">
+                {/* Icon */}
+                <div className="w-16 h-16 bg-accent/10 rounded-lg flex items-center justify-center">
+                  <step.icon className="w-8 h-8 text-accent" strokeWidth={1.5} />
                 </div>
 
                 {/* Content */}
                 <div className="space-y-2">
                   <h3 className="font-heading text-xl font-semibold">{step.title}</h3>
-                  <p className="text-muted-foreground">{step.description}</p>
+                  <p className="text-muted-foreground leading-relaxed">{step.description}</p>
                 </div>
               </div>
             </div>

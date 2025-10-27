@@ -21,10 +21,10 @@ All colors MUST be HSL.
     --popover: 0 0% 100%;
     --popover-foreground: 222 84% 5%;
     
-    /* Primary - blue */
-    --primary: 217 91% 60%;
+    /* Primary - dark green */
+    --primary: 164 84% 18%;
     --primary-foreground: 0 0% 100%;
-    --primary-hover: 221 83% 53%;
+    --primary-hover: 164 84% 14%;
     
     /* Secondary - neutral */
     --secondary: 210 40% 96%;
@@ -34,8 +34,8 @@ All colors MUST be HSL.
     --muted: 210 17% 38%;
     --muted-foreground: 215 16% 47%;
     
-    /* Accent - indigo */
-    --accent: 243 75% 59%;
+    /* Accent - light green */
+    --accent: 164 84% 46%;
     --accent-foreground: 0 0% 100%;
     
     /* Destructive */
@@ -67,14 +67,14 @@ All colors MUST be HSL.
     --card-foreground: 210 40% 98%;
     --popover: 222 84% 5%;
     --popover-foreground: 210 40% 98%;
-    --primary: 217 91% 60%;
+    --primary: 164 84% 18%;
     --primary-foreground: 0 0% 100%;
-    --primary-hover: 221 83% 53%;
+    --primary-hover: 164 84% 14%;
     --secondary: 217 33% 18%;
     --secondary-foreground: 210 40% 98%;
     --muted: 217 33% 18%;
     --muted-foreground: 215 20% 65%;
-    --accent: 243 75% 59%;
+    --accent: 164 84% 46%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 63% 31%;
     --destructive-foreground: 210 40% 98%;

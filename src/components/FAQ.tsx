@@ -11,12 +11,12 @@ const faqs = [
     answer: "Yes! All our templates are designed to pass Applicant Tracking Systems (ATS). We use clean formatting, standard fonts, and proper heading structures that ATS software can easily parse. No complex graphics or tables that might confuse the system.",
   },
   {
-    question: "How many resume templates do you offer?",
+    question: "How many CV templates do you offer?",
     answer: "We offer 30+ professionally designed templates covering various industries and career levels. Each template is fully customizable and ATS-optimized. Free users get access to 3 basic templates, while Pro users can use all 30+.",
   },
   {
-    question: "What file formats can I export my resume in?",
-    answer: "You can export your resume as PDF (recommended for most applications), DOCX (Microsoft Word), or TXT (plain text). PDF ensures your formatting stays perfect across all devices and platforms.",
+    question: "What file formats can I export my CV in?",
+    answer: "You can export your CV as PDF (recommended for most applications), DOCX (Microsoft Word), or TXT (plain text). PDF ensures your formatting stays perfect across all devices and platforms.",
   },
   {
     question: "How does the AI suggestion feature work?",
@@ -50,7 +50,7 @@ const FAQ = () => {
             Frequently Asked Questions
           </h2>
           <p className="text-lg text-muted-foreground">
-            Everything you need to know about ResumeAI
+            Find answers to common questions about OptimiseCV and our CV building process
           </p>
         </div>
 
@@ -80,7 +80,7 @@ const FAQ = () => {
             Still have questions? We're here to help.
           </p>
           <a
-            href="mailto:support@resumeai.com"
+            href="mailto:support@optimisecv.com"
             className="text-primary font-semibold hover:underline"
           >
             Contact Support →

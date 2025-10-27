@@ -42,8 +42,7 @@ const Templates = () => {
             Pick from World-Class Templates
           </h2>
           <p className="text-lg text-muted-foreground">
-            Choose from 30+ recruiter-approved templates designed to pass ATS screens
-            and impress hiring managers.
+            Join thousands of successful job seekers who've landed their dream roles using OptimiseCV templates
           </p>
         </div>
 
@@ -71,7 +70,7 @@ const Templates = () => {
               <div className="aspect-[3/4] overflow-hidden bg-surface">
                 <img
                   src={template.image}
-                  alt={`${template.name} resume template`}
+                  alt={`${template.name} CV template`}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
               </div>
