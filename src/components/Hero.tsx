@@ -82,16 +82,12 @@ const Hero = () => {
 
           {/* Right content - Resume Image with animations */}
           <div className="relative flex justify-center lg:justify-end">
-            {/* Decorative gradient blobs */}
-            <div className="absolute -top-10 -right-10 w-80 h-80 bg-gradient-to-br from-accent/30 to-primary/20 rounded-full blur-3xl opacity-60 animate-pulse" />
-            <div className="absolute -bottom-10 -left-10 w-80 h-80 bg-gradient-to-tl from-primary/20 to-accent/30 rounded-full blur-3xl opacity-60 animate-pulse" style={{ animationDelay: '1.5s' }} />
-            
-            {/* Main resume image - tilted and clean */}
-            <div className="relative transform rotate-2 hover:rotate-0 transition-transform duration-500 group">
+            {/* Main resume image - clean without background */}
+            <div className="relative transform rotate-2 hover:rotate-0 transition-transform duration-500">
               <img
                 src={resumeMockup}
                 alt="Professional CV resume template showcasing modern design and ATS-friendly layout"
-                className="w-full max-w-md lg:max-w-lg h-auto rounded-2xl shadow-2xl hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.3)] transition-all duration-500"
+                className="w-56 lg:w-72 h-auto drop-shadow-2xl hover:drop-shadow-[0_25px_50px_rgba(0,0,0,0.25)] transition-all duration-500"
               />
             </div>
           </div>
