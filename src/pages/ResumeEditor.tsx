@@ -3,7 +3,7 @@ import { Resume } from "@/types/resume";
 import { loadResume, saveResume, getInitialResume, clearResume } from "@/lib/resumeStorage";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { FileText, Download, Trash2 } from "lucide-react";
+import { FileText, Download, Trash2, Settings2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import BasicsEditor from "@/components/resume-editor/BasicsEditor";
 import WorkEditor from "@/components/resume-editor/WorkEditor";
@@ -11,12 +11,16 @@ import EducationEditor from "@/components/resume-editor/EducationEditor";
 import SkillsEditor from "@/components/resume-editor/SkillsEditor";
 import ResumePreview from "@/components/resume-editor/ResumePreview";
 import ATSAnalyzer from "@/components/resume-editor/ATSAnalyzer";
+import ColorThemeSelector from "@/components/resume-editor/ColorThemeSelector";
+import FontSelector from "@/components/resume-editor/FontSelector";
+import SectionManager from "@/components/resume-editor/SectionManager";
 import { exportToPDF, exportToText } from "@/lib/exportResume";
 import logo from "@/assets/optimise-cv-logo.png";
 
 const ResumeEditor = () => {
   const [resume, setResume] = useState<Resume>(getInitialResume());
   const [activeTab, setActiveTab] = useState("basics");
+  const [showCustomization, setShowCustomization] = useState(false);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -85,19 +89,23 @@ const ResumeEditor = () => {
     <div className="min-h-screen bg-gradient-to-br from-background via-surface to-background">
       {/* Header with gradient */}
       <header className="bg-gradient-to-r from-primary via-accent to-primary/90 backdrop-blur-sm sticky top-0 z-50 shadow-lg">
-        <div className="container mx-auto px-4 py-4">
+        <div className="container mx-auto px-4 py-2">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <img src={logo} alt="OptimiseCV" className="h-12" />
-              <div>
-                <h1 className="text-2xl font-bold text-primary-foreground">Resume Builder</h1>
-                <p className="text-sm text-primary-foreground/80 flex items-center gap-2 mt-1">
-                  100% Private & Secure
-                </p>
-              </div>
+            <div className="flex items-center gap-3">
+              <img src={logo} alt="OptimiseCV" className="h-10 w-auto brightness-0 invert" />
+              <h1 className="text-xl font-bold text-primary-foreground">Resume Builder</h1>
             </div>
             
             <div className="flex items-center gap-2">
+              <Button 
+                variant="secondary" 
+                size="sm" 
+                onClick={() => setShowCustomization(!showCustomization)}
+                className="bg-white/20 text-white hover:bg-white/30 border-white/40"
+              >
+                <Settings2 className="w-4 h-4 mr-2" />
+                Customize
+              </Button>
               <Button variant="secondary" size="sm" onClick={handleExportText} className="bg-white/20 text-white hover:bg-white/30 border-white/40">
                 <FileText className="w-4 h-4 mr-2" />
                 TXT
@@ -117,10 +125,9 @@ const ResumeEditor = () => {
 
       {/* Main Content */}
       <div className="container mx-auto px-4 py-8">
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Editor Panel */}
-          <div className="space-y-6">
+          <div className={`space-y-6 ${showCustomization ? 'lg:col-span-5' : 'lg:col-span-6'}`}>
             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
               <TabsList className="grid w-full grid-cols-5 h-auto p-2 bg-card/80 backdrop-blur-sm border border-border/50 shadow-lg">
                 <TabsTrigger value="basics" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-accent data-[state=active]:text-white py-3 text-sm font-semibold">Basics</TabsTrigger>
@@ -164,8 +171,46 @@ const ResumeEditor = () => {
             </Tabs>
           </div>
 
+          {/* Customization Panel */}
+          {showCustomization && (
+            <div className="lg:col-span-3 space-y-6">
+              <ColorThemeSelector
+                selectedTheme={resume.customization?.colorTheme || "Classic Black"}
+                onChange={(theme) =>
+                  setResume({
+                    ...resume,
+                    customization: { ...resume.customization!, colorTheme: theme },
+                  })
+                }
+              />
+              <FontSelector
+                selectedFont={resume.customization?.font || "Inter"}
+                onChange={(font) =>
+                  setResume({
+                    ...resume,
+                    customization: { ...resume.customization!, font },
+                  })
+                }
+              />
+              <SectionManager
+                sections={resume.customization?.sections || {
+                  summary: true,
+                  work: true,
+                  education: true,
+                  skills: true,
+                }}
+                onChange={(sections) =>
+                  setResume({
+                    ...resume,
+                    customization: { ...resume.customization!, sections },
+                  })
+                }
+              />
+            </div>
+          )}
+
           {/* Preview Panel */}
-          <div className="lg:sticky lg:top-24 lg:h-[calc(100vh-8rem)]">
+          <div className={`lg:sticky lg:top-20 lg:h-[calc(100vh-6rem)] ${showCustomization ? 'lg:col-span-4' : 'lg:col-span-6'}`}>
             <div className="rounded-xl overflow-hidden shadow-2xl border border-border/50 bg-card/80 backdrop-blur-sm">
               <ResumePreview resume={resume} />
             </div>

@@ -7,6 +7,18 @@ export interface Resume {
   projects?: Project[];
   certificates?: Certificate[];
   languages?: Language[];
+  customization?: ResumeCustomization;
+}
+
+export interface ResumeCustomization {
+  colorTheme: string;
+  font: string;
+  sections: {
+    summary: boolean;
+    work: boolean;
+    education: boolean;
+    skills: boolean;
+  };
 }
 
 export interface Basics {

@@ -1,5 +1,6 @@
 import { Resume } from "@/types/resume";
 import { Card } from "@/components/ui/card";
+import { themes } from "./ColorThemeSelector";
 
 interface ResumePreviewProps {
   resume: Resume;
@@ -14,12 +15,20 @@ const ResumePreview = ({ resume }: ResumePreviewProps) => {
     return `${months[parseInt(month) - 1]} ${year}`;
   };
 
+  const selectedTheme = themes.find(t => t.name === resume.customization?.colorTheme) || themes[0];
+  const selectedFont = resume.customization?.font || "Inter";
+  const sections = resume.customization?.sections || { summary: true, work: true, education: true, skills: true };
+
   return (
-    <Card className="p-8 bg-white text-black overflow-auto max-h-full" id="resume-preview">
+    <Card 
+      className="p-8 bg-white text-black overflow-auto max-h-full" 
+      id="resume-preview"
+      style={{ fontFamily: selectedFont }}
+    >
       <div className="space-y-6 max-w-3xl mx-auto">
         {/* Header */}
-        <div className="text-center border-b-2 border-gray-800 pb-4">
-          <h1 className="text-3xl font-bold text-gray-900">
+        <div className="text-center pb-4" style={{ borderBottom: `2px solid ${selectedTheme.primary}` }}>
+          <h1 className="text-3xl font-bold" style={{ color: selectedTheme.primary }}>
             {resume.basics.name || "Your Name"}
           </h1>
           {resume.basics.label && (
@@ -39,9 +48,9 @@ const ResumePreview = ({ resume }: ResumePreviewProps) => {
         </div>
 
         {/* Summary */}
-        {resume.basics.summary && (
+        {sections.summary && resume.basics.summary && (
           <div>
-            <h2 className="text-xl font-bold text-gray-900 border-b border-gray-300 pb-1 mb-2">
+            <h2 className="text-xl font-bold pb-1 mb-2" style={{ color: selectedTheme.primary, borderBottom: `1px solid ${selectedTheme.secondary}` }}>
               PROFESSIONAL SUMMARY
             </h2>
             <p className="text-gray-700 leading-relaxed">{resume.basics.summary}</p>
@@ -49,16 +58,16 @@ const ResumePreview = ({ resume }: ResumePreviewProps) => {
         )}
 
         {/* Work Experience */}
-        {resume.work.length > 0 && (
+        {sections.work && resume.work.length > 0 && (
           <div>
-            <h2 className="text-xl font-bold text-gray-900 border-b border-gray-300 pb-1 mb-3">
+            <h2 className="text-xl font-bold pb-1 mb-3" style={{ color: selectedTheme.primary, borderBottom: `1px solid ${selectedTheme.secondary}` }}>
               WORK EXPERIENCE
             </h2>
             <div className="space-y-4">
               {resume.work.map((job) => (
                 <div key={job.id}>
                   <div className="flex justify-between items-baseline">
-                    <h3 className="text-lg font-semibold text-gray-900">{job.position}</h3>
+                    <h3 className="text-lg font-semibold" style={{ color: selectedTheme.secondary }}>{job.position}</h3>
                     <span className="text-sm text-gray-600">
                       {formatDate(job.startDate)} - {formatDate(job.endDate) || "Present"}
                     </span>
@@ -79,16 +88,16 @@ const ResumePreview = ({ resume }: ResumePreviewProps) => {
         )}
 
         {/* Education */}
-        {resume.education.length > 0 && (
+        {sections.education && resume.education.length > 0 && (
           <div>
-            <h2 className="text-xl font-bold text-gray-900 border-b border-gray-300 pb-1 mb-3">
+            <h2 className="text-xl font-bold pb-1 mb-3" style={{ color: selectedTheme.primary, borderBottom: `1px solid ${selectedTheme.secondary}` }}>
               EDUCATION
             </h2>
             <div className="space-y-3">
               {resume.education.map((edu) => (
                 <div key={edu.id}>
                   <div className="flex justify-between items-baseline">
-                    <h3 className="text-lg font-semibold text-gray-900">
+                    <h3 className="text-lg font-semibold" style={{ color: selectedTheme.secondary }}>
                       {edu.studyType} in {edu.area}
                     </h3>
                     <span className="text-sm text-gray-600">
@@ -104,15 +113,15 @@ const ResumePreview = ({ resume }: ResumePreviewProps) => {
         )}
 
         {/* Skills */}
-        {resume.skills.length > 0 && (
+        {sections.skills && resume.skills.length > 0 && (
           <div>
-            <h2 className="text-xl font-bold text-gray-900 border-b border-gray-300 pb-1 mb-3">
+            <h2 className="text-xl font-bold pb-1 mb-3" style={{ color: selectedTheme.primary, borderBottom: `1px solid ${selectedTheme.secondary}` }}>
               SKILLS
             </h2>
             <div className="space-y-2">
               {resume.skills.map((skill) => (
                 <div key={skill.id}>
-                  <span className="font-semibold text-gray-900">{skill.name}:</span>{" "}
+                  <span className="font-semibold" style={{ color: selectedTheme.secondary }}>{skill.name}:</span>{" "}
                   <span className="text-gray-700">{skill.keywords.join(", ")}</span>
                 </div>
               ))}

@@ -66,4 +66,14 @@ export const getInitialResume = (): Resume => ({
   projects: [],
   certificates: [],
   languages: [],
+  customization: {
+    colorTheme: "Classic Black",
+    font: "Inter",
+    sections: {
+      summary: true,
+      work: true,
+      education: true,
+      skills: true,
+    },
+  },
 });
