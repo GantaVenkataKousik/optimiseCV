@@ -12,11 +12,11 @@ interface FontSelectorProps {
 }
 
 const fonts: FontOption[] = [
-  { name: "Inter (Modern)", family: "Inter" },
-  { name: "Poppins (Clean)", family: "Poppins" },
   { name: "Roboto (Classic)", family: "Roboto" },
   { name: "Open Sans (Professional)", family: "Open Sans" },
-  { name: "Raleway (Elegant)", family: "Raleway" },
+  { name: "Lato (Modern)", family: "Lato" },
+  { name: "Poppins (Clean)", family: "Poppins" },
+  { name: "Montserrat (Bold)", family: "Montserrat" },
 ];
 
 const FontSelector = ({ selectedFont, onChange }: FontSelectorProps) => {

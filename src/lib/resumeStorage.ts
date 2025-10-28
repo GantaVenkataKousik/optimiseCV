@@ -49,16 +49,27 @@ export const loadJobDescription = (): string | null => {
 
 export const getInitialResume = (): Resume => ({
   basics: {
-    name: "",
-    label: "",
-    email: "",
-    phone: "",
-    summary: "",
+    name: "Jane Carter",
+    label: "Senior Product Designer",
+    email: "jane.carter@email.com",
+    phone: "+1 415 555 0167",
+    summary: "Passionate designer blending creativity & usability. 8+ years operationalizing design for SaaS platforms. Experienced in team leadership and cross-functional collaboration.",
     location: {
-      city: "",
-      countryCode: "",
+      city: "Berkeley",
+      countryCode: "US",
     },
-    profiles: [],
+    profiles: [
+      {
+        network: "LinkedIn",
+        url: "https://linkedin.com/in/janecarter",
+        username: "janecarter"
+      },
+      {
+        network: "Portfolio",
+        url: "https://jane-designs.com",
+        username: "jane-designs"
+      }
+    ],
   },
   work: [],
   education: [],
@@ -68,7 +79,7 @@ export const getInitialResume = (): Resume => ({
   languages: [],
   customization: {
     colorTheme: "Classic Black",
-    font: "Inter",
+    font: "Roboto",
     sections: {
       summary: true,
       work: true,
