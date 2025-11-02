@@ -95,8 +95,16 @@ const ResumeEditor = () => {
               <img src={logo} alt="OptimiseCV" className="h-12 w-auto brightness-0 invert" />
               <h1 className="text-2xl font-bold text-primary-foreground">Resume Builder</h1>
             </div>
-            
+
             <div className="flex items-center gap-3">
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => window.open('/flowcv', '_blank')}
+                className="bg-green-500/90 text-white hover:bg-green-600 border-green-400"
+              >
+                🚀 Try FlowCV Interface
+              </Button>
               <Button variant="secondary" size="sm" onClick={handleExportText} className="bg-white/20 text-white hover:bg-white/30 border-white/40">
                 <FileText className="w-4 h-4 mr-2" />
                 Export TXT
@@ -122,16 +130,16 @@ const ResumeEditor = () => {
             <div className={`space-y-4 sticky top-24 ${sidebarCollapsed ? 'hidden' : 'block'}`}>
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-lg font-bold">Customize</h2>
-                <Button 
-                  variant="ghost" 
-                  size="sm" 
+                <Button
+                  variant="ghost"
+                  size="sm"
                   onClick={() => setSidebarCollapsed(true)}
                   className="h-8 w-8 p-0"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </Button>
               </div>
-              
+
               <ColorThemeSelector
                 selectedTheme={resume.customization?.colorTheme || "Classic Black"}
                 onChange={(theme) =>
@@ -141,7 +149,7 @@ const ResumeEditor = () => {
                   })
                 }
               />
-              
+
               <FontSelector
                 selectedFont={resume.customization?.font || "Roboto"}
                 onChange={(font) =>
@@ -151,7 +159,7 @@ const ResumeEditor = () => {
                   })
                 }
               />
-              
+
               <SectionManager
                 sections={resume.customization?.sections || {
                   summary: true,
@@ -172,8 +180,8 @@ const ResumeEditor = () => {
           {/* Collapse Toggle Button */}
           {sidebarCollapsed && (
             <div className="fixed left-4 top-32 z-40">
-              <Button 
-                variant="secondary" 
+              <Button
+                variant="secondary"
                 size="sm"
                 onClick={() => setSidebarCollapsed(false)}
                 className="shadow-lg"

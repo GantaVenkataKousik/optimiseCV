@@ -71,12 +71,82 @@ export const getInitialResume = (): Resume => ({
       }
     ],
   },
-  work: [],
-  education: [],
-  skills: [],
-  projects: [],
+  work: [
+    {
+      id: "1",
+      company: "TechCorp Inc",
+      position: "Senior Product Designer",
+      startDate: "2022-01",
+      endDate: "present",
+      summary: "Led design for enterprise SaaS platform serving 10k+ users",
+      highlights: [
+        "Increased user engagement by 40% through UX redesign",
+        "Managed cross-functional team of 8 designers and developers"
+      ]
+    },
+    {
+      id: "2", 
+      company: "StartupXYZ",
+      position: "Product Designer",
+      startDate: "2020-03",
+      endDate: "2021-12",
+      summary: "First design hire, built design system from ground up",
+      highlights: [
+        "Established design workflows and processes",
+        "Designed mobile app with 4.8 star rating"
+      ]
+    }
+  ],
+  education: [
+    {
+      id: "1",
+      institution: "UC Berkeley",
+      area: "Design",
+      studyType: "Bachelor of Arts",
+      startDate: "2016-09",
+      endDate: "2020-05",
+      gpa: "3.8"
+    }
+  ],
+  skills: [
+    {
+      id: "1",
+      name: "Design Tools",
+      keywords: ["Figma", "Adobe Creative Suite", "Sketch"]
+    },
+    {
+      id: "2",
+      name: "Frontend",
+      keywords: ["React", "CSS", "HTML", "TypeScript"]
+    },
+    {
+      id: "3",
+      name: "Soft Skills", 
+      keywords: ["Leadership", "Communication", "Problem Solving"]
+    }
+  ],
+  projects: [
+    {
+      id: "1",
+      name: "Mobile Banking App",
+      description: "Redesigned mobile banking experience for 2M+ users",
+      highlights: ["Increased mobile adoption by 60%", "Won Design Excellence Award"],
+      url: "https://jane-designs.com/banking-app"
+    }
+  ],
   certificates: [],
-  languages: [],
+  languages: [
+    {
+      id: "1",
+      language: "English",
+      fluency: "Native"
+    },
+    {
+      id: "2", 
+      language: "Spanish",
+      fluency: "Conversational"
+    }
+  ],
   customization: {
     colorTheme: "Classic Black",
     font: "Roboto",

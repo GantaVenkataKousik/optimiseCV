@@ -12,7 +12,7 @@ const Hero = () => {
   const navigate = useNavigate();
   const [api, setApi] = useState<any>();
   const [current, setCurrent] = useState(0);
-  
+
   const resumes = [
     { src: resume1, alt: "Professional blue-themed CV template for Software Engineer" },
     { src: resume2, alt: "Modern CV template with professional summary" },
@@ -33,12 +33,12 @@ const Hero = () => {
     <section className="pt-32 pb-20 lg:pt-40 lg:pb-32 relative overflow-hidden">
       {/* Animated gradient background */}
       <div className="absolute inset-0 bg-gradient-to-br from-accent/10 via-background to-primary/5" />
-      
+
       {/* Animated gradient orbs */}
       <div className="absolute top-20 right-10 w-96 h-96 bg-accent/20 rounded-full blur-3xl opacity-60 animate-pulse" />
       <div className="absolute bottom-20 left-10 w-96 h-96 bg-primary/15 rounded-full blur-3xl opacity-60 animate-pulse" style={{ animationDelay: '1s' }} />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/10 rounded-full blur-3xl opacity-40" />
-      
+
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           {/* Left content */}
@@ -55,26 +55,26 @@ const Hero = () => {
                 Create a CV That Opens Doors to Your Dream Career
               </h1>
               <p className="text-lg lg:text-xl text-muted-foreground leading-relaxed">
-                Build professional, ATS-optimized CVs in minutes with AI-powered suggestions. 
+                Build professional, ATS-optimized CVs in minutes with AI-powered suggestions.
                 Join thousands of job seekers landing <span className="text-accent font-semibold">38% more interviews</span> at top companies.
               </p>
             </div>
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 lg:justify-start justify-center">
-              <Button 
-                size="lg" 
-                className="text-base font-semibold group px-8 h-11 relative overflow-hidden animate-shine shadow-lg hover:shadow-xl transition-all animate-pulse-glow"
-                onClick={() => navigate("/editor")}
+              <Button
+                size="lg"
+                className="bg-gradient-to-r from-primary via-accent to-primary text-base font-bold px-8 h-11 relative group hover:shadow-lg hover:shadow-accent/25 transition-all duration-300"
+                onClick={() => navigate("/flowcv")}
               >
                 <span className="relative z-10 flex items-center text-primary-foreground">
                   Build My CV for Free
                   <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </span>
               </Button>
-              <Button 
-                size="lg" 
-                variant="outline" 
+              <Button
+                size="lg"
+                variant="outline"
                 className="text-base font-semibold px-8 h-11 bg-background/60 backdrop-blur-sm hover:bg-background/80 border-2 border-accent/20 hover:border-accent/40 transition-all group"
               >
                 <Zap className="mr-2 h-5 w-5 text-accent group-hover:scale-110 transition-transform" />
@@ -137,18 +137,17 @@ const Hero = () => {
                 ))}
               </CarouselContent>
             </Carousel>
-            
+
             {/* Dots Navigation */}
             <div className="flex gap-2">
               {resumes.map((_, index) => (
                 <button
                   key={index}
                   onClick={() => api?.scrollTo(index)}
-                  className={`h-2 rounded-full transition-all duration-300 ${
-                    current === index 
-                      ? "w-8 bg-accent" 
-                      : "w-2 bg-accent/30 hover:bg-accent/50"
-                  }`}
+                  className={`h-2 rounded-full transition-all duration-300 ${current === index
+                    ? "w-8 bg-accent"
+                    : "w-2 bg-accent/30 hover:bg-accent/50"
+                    }`}
                   aria-label={`Go to resume ${index + 1}`}
                 />
               ))}

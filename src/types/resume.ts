@@ -13,11 +13,24 @@ export interface Resume {
 export interface ResumeCustomization {
   colorTheme: string;
   font: string;
+  template?: string;
+  layout?: {
+    columns: 'one' | 'two' | 'mixed';
+    headerPosition: 'top' | 'left' | 'right';
+    columnRatio: {
+      left: number;
+      right: number;
+    };
+    pageFormat: 'A4' | 'Letter';
+    language: string;
+    dateFormat: string;
+  };
   sections: {
     summary: boolean;
     work: boolean;
     education: boolean;
     skills: boolean;
+    [key: string]: boolean;
   };
 }
 
